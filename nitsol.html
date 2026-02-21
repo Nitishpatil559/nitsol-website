@@ -1,0 +1,142 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Globe, Smartphone, Code, MapPin, MessageCircle, Star } from "lucide-react";
+import { Helmet } from "react-helmet";
+
+export default function NitSolWebsite() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <Helmet>
+        <title>NitSol | App & Website Development Company in Miyapur, Hyderabad</title>
+        <meta
+          name="description"
+          content="NitSol (Nitish IT Solutions) is a Miyapur, Hyderabad-based company building mobile apps, websites, and custom software solutions for startups and enterprises." 
+        />
+        <meta name="keywords" content="App Development Miyapur, Website Development Hyderabad, Software Company Miyapur" />
+      </Helmet>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white py-20 px-6 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-6xl font-bold mb-6"
+        >
+          NitSol – Nitish IT Solutions
+        </motion.h1>
+        <p className="text-lg md:text-xl max-w-2xl mx-auto mb-8">
+          Building scalable mobile apps and high-converting websites from Miyapur, Hyderabad.
+        </p>
+        <div className="flex justify-center gap-4 flex-wrap">
+          <Button className="rounded-2xl px-6 py-3 text-lg">Get Free Consultation</Button>
+          <a
+            href="https://wa.me/917799595859"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button className="rounded-2xl px-6 py-3 text-lg bg-green-600 hover:bg-green-700">
+              <MessageCircle className="mr-2" size={20} /> WhatsApp Us
+            </Button>
+          </a>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-20 px-6 max-w-6xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Our Services</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6 text-center">
+              <Smartphone className="mx-auto mb-4" size={40} />
+              <h3 className="text-xl font-semibold mb-2">Mobile App Development</h3>
+              <p>Android & iOS apps built for scale and performance.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6 text-center">
+              <Globe className="mx-auto mb-4" size={40} />
+              <h3 className="text-xl font-semibold mb-2">Website Development</h3>
+              <p>Fast, responsive, SEO-ready websites that convert visitors.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6 text-center">
+              <Code className="mx-auto mb-4" size={40} />
+              <h3 className="text-xl font-semibold mb-2">Custom Software</h3>
+              <p>Automation and enterprise-grade software solutions.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section className="bg-white py-20 px-6">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Our Recent Projects</h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6">
+              <h3 className="text-xl font-semibold mb-2">Food Delivery App</h3>
+              <a href="https://a0.dev/app/074aab74-a96c-49b8-88c7-97eab8e0d166/new" target="_blank" className="text-blue-600 underline">View Project</a>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6">
+              <h3 className="text-xl font-semibold mb-2">Business Service App</h3>
+              <a href="https://a0.dev/app/8f3eff1f-4e6a-4c17-b9e0-a0ba1ef93dc3/new" target="_blank" className="text-blue-600 underline">View Project</a>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6">
+              <h3 className="text-xl font-semibold mb-2">E-Commerce Platform</h3>
+              <a href="https://a0.dev/app/71d83299-0651-44eb-9695-77ec7df7a105/new" target="_blank" className="text-blue-600 underline">View Project</a>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 px-6 bg-gray-100">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[{
+            name: "Rohit Sharma",
+            text: "NitSol delivered our mobile app before deadline. Clean UI, smooth performance, and solid support."
+          }, {
+            name: "Priya Reddy",
+            text: "Our website traffic doubled after launch. Professional execution and strong technical team."
+          }, {
+            name: "Arjun Verma",
+            text: "Highly reliable team in Hyderabad. They understood our business and built exactly what we needed."
+          }].map((testimonial, index) => (
+            <Card key={index} className="rounded-2xl shadow-lg">
+              <CardContent className="p-6">
+                <Star className="mb-3 text-yellow-500" />
+                <p className="mb-4">"{testimonial.text}"</p>
+                <h4 className="font-semibold">– {testimonial.name}</h4>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="py-20 px-6 text-center">
+        <h2 className="text-3xl md:text-4xl font-bold mb-6">Let’s Build Something Powerful</h2>
+        <p className="mb-4">📧 contact@nitsol.tech | 📞 +91 77995 95859</p>
+        <p className="mb-8">Based in Miyapur, Hyderabad – Serving clients across India & globally.</p>
+        <Button className="rounded-2xl px-8 py-4 text-lg">Start Your Project</Button>
+      </section>
+
+      <footer className="bg-gray-900 text-white py-6 text-center">
+        <p>© {new Date().getFullYear()} NitSol – Nitish IT Solutions. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
